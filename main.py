@@ -51,6 +51,9 @@ for _bl in range(16):
 
 
 def load_tables():
+    # table.txt holds one section per group: a single long base85 line,
+    # sections separated by a blank line. Whitespace inside a section is
+    # ignored, so the same data may be wrapped at any width.
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "table.txt"), "rb") as fh:
         sections = fh.read().split(b"\n\n")
